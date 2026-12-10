@@ -177,6 +177,14 @@ describe('animateWithClass', () => {
     expect(transition.playState).to.equal('running');
   });
 
+  it('should settle without animating when the browser lacks getAnimations', async () => {
+    const el = await fixture<HTMLElement>(html`<div></div>`);
+    Object.defineProperty(el, 'getAnimations', { value: undefined });
+
+    await animateWithClass(el, 'test-animate');
+    expect(el.classList.contains('test-animate')).to.be.false;
+  });
+
   for (const className of ['test-no-animation', 'test-zero']) {
     it(`should settle with ${className}`, async () => {
       const el = await fixture<HTMLElement>(html`<div></div>`);
