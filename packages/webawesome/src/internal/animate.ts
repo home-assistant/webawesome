@@ -17,6 +17,11 @@ export async function animate(el: Element, keyframes: Keyframe[], options?: Keyf
  * the class. Transitions and animations created with the Web Animations API do not delay completion.
  */
 export async function animateWithClass(el: Element, className: string) {
+  // Browsers without getAnimations (Chrome before 84) can't tell when the animation ends, so skip it
+  if (typeof el.getAnimations !== 'function') {
+    return;
+  }
+
   // Flush a previous class removal so immediately reusing the class starts a fresh animation.
   el.getAnimations();
   el.classList.add(className);
